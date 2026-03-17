@@ -200,7 +200,7 @@ body {
 }
 
 #scene.done #time-display {
-  color: #ff1744;
+  display: none;
 }
 
 #timesup-overlay {
