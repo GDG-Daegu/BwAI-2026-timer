@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700;900&family=Noto+Sans+KR:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+}
+
+/* ── Setup screen ── */
+.setup-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.setup-card {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 12px;
+  padding: 2.5rem 3rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.setup-card h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: #e2e8f0;
+}
+
+.setup-card .subtitle {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.4rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: #0f3460;
+  border: 1px solid #1e4a8a;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #e53935;
+}
+
+.time-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.time-row .form-group {
+  flex: 1;
+}
+
+.time-row .sep {
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding-bottom: 0.65rem;
+  color: #64748b;
+}
+
+.btn-start {
+  width: 100%;
+  padding: 0.85rem;
+  background: #e53935;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-start:hover {
+  background: #c62828;
+}
+
+.btn-start:active {
+  transform: scale(0.98);
+}
+
+.error-msg {
+  color: #f87171;
+  font-size: 0.82rem;
+  margin-top: 0.4rem;
+  display: none;
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+/* ── Timer display screen ── */
+.timer-page {
+  background: #000;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('background.jpg');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+#bar-overlay {
+  position: absolute;
+  left: 4%;
+  top: 8%;
+  width: 38%;
+  height: 10.7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#subject-text {
+  color: #fff;
+  font-size: clamp(1rem, 3vw, 2.4rem);
+  font-weight: 700;
+  font-family: 'Noto Sans KR', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+#time-overlay {
+  position: absolute;
+  left: 3.1%;
+  top: 14.8%;
+  width: 70.8%;
+  height: 49.1%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#time-display {
+  color: #e53935;
+  font-size: clamp(3rem, 12vw, 8rem);
+  font-weight: 900;
+  font-family: 'Roboto Mono', monospace;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+/* Timer done state */
+@keyframes flash-red {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(229, 57, 53, 0.25); }
+}
+
+#scene.done {
+  animation: flash-red 0.8s ease-in-out 4;
+}
+
+#scene.done #time-display {
+  color: #ff1744;
+}
+
+#timesup-overlay {
+  display: none;
+  position: absolute;
+  left: 3.1%;
+  top: 14.8%;
+  width: 70.8%;
+  height: 49.1%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#scene.done #timesup-overlay {
+  display: flex;
+}
+
+#timesup-text {
+  color: #ff1744;
+  font-size: clamp(2rem, 8vw, 5rem);
+  font-weight: 900;
+  font-family: 'Roboto Mono', monospace;
+  text-shadow: 0 0 20px rgba(255,23,68,0.6);
+}
+
+/* Back button */
+#btn-back {
+  position: absolute;
+  bottom: 3%;
+  right: 2%;
+  background: rgba(0,0,0,0.55);
+  color: #ccc;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  font-size: clamp(0.6rem, 1.2vw, 0.9rem);
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: background 0.2s;
+}
+
+#btn-back:hover {
+  background: rgba(0,0,0,0.8);
+}

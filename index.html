@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BwAI 2026 Timer — 설정</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="setup-wrapper">
+    <div class="setup-card">
+      <h1>BwAI 2026 Timer</h1>
+      <p class="subtitle">GDG Daegu · Build with AI 2026</p>
+
+      <form id="setup-form" novalidate>
+        <div class="form-group">
+          <label for="subject">주제 (발표자 이름 / 세션 제목)</label>
+          <input
+            type="text"
+            id="subject"
+            placeholder="예) 홍길동 — AI 서비스 만들기"
+            maxlength="60"
+            autocomplete="off"
+          />
+          <span class="error-msg" id="err-subject">주제를 입력해 주세요.</span>
+        </div>
+
+        <div class="form-group">
+          <label>타이머 시간</label>
+          <div class="time-row">
+            <div class="form-group" style="margin-bottom:0">
+              <label for="minutes" style="font-size:0.75rem">분</label>
+              <input
+                type="number"
+                id="minutes"
+                min="0"
+                max="99"
+                value="5"
+                placeholder="0"
+              />
+            </div>
+            <span class="sep">:</span>
+            <div class="form-group" style="margin-bottom:0">
+              <label for="seconds" style="font-size:0.75rem">초</label>
+              <input
+                type="number"
+                id="seconds"
+                min="0"
+                max="59"
+                value="0"
+                placeholder="0"
+              />
+            </div>
+          </div>
+          <span class="error-msg" id="err-time">0초보다 큰 시간을 입력해 주세요.</span>
+        </div>
+
+        <button type="submit" class="btn-start">▶ 타이머 시작</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
