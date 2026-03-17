@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BwAI 2026 Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="timer-page">
+  <div id="scene">
+    <div id="bar-overlay">
+      <span id="subject-text"></span>
+    </div>
+
+    <div id="time-overlay">
+      <span id="time-display">00:00</span>
+    </div>
+
+    <div id="timesup-overlay">
+      <span id="timesup-text">TIME'S UP!</span>
+    </div>
+
+    <button id="btn-back" onclick="history.back()">← 설정으로</button>
+  </div>
+
+  <script src="timer.js"></script>
+</body>
+</html>
